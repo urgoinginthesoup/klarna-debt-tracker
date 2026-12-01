@@ -290,19 +290,6 @@ $('search').oninput = render;
 
 $('statusFilter').onchange = render;
 
-// CUSTOM CURSOR SELECTOR
-
-$('cursorStyle').onchange = e => {
-  document.body.classList.remove(
-    'cursor-pink',
-    'cursor-sparkle'
-  );
-
-  if (e.target.value !== 'default') {
-    document.body.classList.add('cursor-' + e.target.value);
-  }
-};
-
 // EXPORT DATA BACKUP
 
 $('exportBtn').onclick = () => {
@@ -375,4 +362,6 @@ $('clearBtn').onclick = () => {
 
 // INITIALISE WEBSITE
 
+console.log('Tracker loaded!');
+console.log('Saved purchases:', purchases);
 render();
