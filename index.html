@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffb3c7">
+<title>My Klarna Tracker</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="shell">
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">♡</div>
+    my klarna tracker
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">Your money, your overview</div>
+    <h1>Keep tabs on your<br>
+      <span style="color:var(--pink-deep)">Klarna balance.</span>
+    </h1>
+    <p class="sub">Every purchase in one pretty little place.</p>
+  </div>
+
+  <button class="primary" id="addBtn">
+    <span class="plus">＋</span>Add a purchase
+  </button>
+</section>
+
+<section class="stats">
+  <div class="stat pink">
+    <div class="stat-label">TOTAL LEFT TO PAY</div>
+    <div class="stat-value" id="totalOwed">€0.00</div>
+    <div class="stat-foot">Across all active purchases</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-label">ACTIVE PURCHASES</div>
+    <div class="stat-value" id="activeCount">0</div>
+    <div class="stat-foot">Still being paid off</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-label">NEXT PAYMENT DUE</div>
+    <div class="stat-value" id="nextDue">—</div>
+    <div class="stat-foot" id="nextDueShop">Nothing coming up</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-label">OVERDUE PURCHASES</div>
+    <div class="stat-value" id="overdueCount">0</div>
+    <div class="stat-foot">Check these payment dates</div>
+  </div>
+</section>
+
+<div class="toolbar">
+  <h2>Your purchases</h2>
+
+  <div class="controls">
+    <input class="search" id="search" placeholder="Search shops…">
+
+    <select class="filter" id="statusFilter">
+      <option value="all">All purchases</option>
+      <option value="active">Active</option>
+      <option value="paid">Paid</option>
+      <option value="overdue">Overdue</option>
+    </select>
+  </div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+  <th>Shop / purchase date</th>
+  <th>Originally spent</th>
+  <th>Still owed</th>
+  <th>Due date</th>
+  <th>Status</th>
+  <th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="purchaseRows"></tbody>
+</table>
+
+<div class="empty" id="emptyState">
+  <div style="font-size:30px">♡</div>
+  <strong>No purchases yet</strong>
+  Add your first Klarna purchase to get started.
+</div>
+</div>
+
+<div class="footer">
+  <span>Your data is saved in this browser on this device.</span>
+
+  <span>
+    <button class="text-btn" id="exportBtn">Export backup</button>
+    ·
+    <button class="text-btn" id="importBtn">Import backup</button>
+    ·
+    <button class="text-btn" id="clearBtn">Clear all</button>
+
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </span>
+</div>
+
+</div>
+
+<!-- ADD / EDIT PURCHASE POPUP -->
+
+<div class="modal-backdrop" id="modalBackdrop">
+<div class="modal">
+
+  <div class="modal-head">
+    <h2 id="modalTitle">Add a purchase</h2>
+    <button class="close" id="closeModal">×</button>
+  </div>
+
+  <form id="purchaseForm">
+
+    <div class="form-grid">
+
+      <div class="field full">
+        <label for="shop">SHOP NAME</label>
+        <input id="shop" required maxlength="70" placeholder="e.g. ASOS, H&M, IKEA">
+      </div>
+
+      <div class="field">
+        <label for="purchaseDate">DATE PURCHASED</label>
+        <input id="purchaseDate" type="date" required>
+      </div>
+
+      <div class="field">
+        <label for="dueDate">PAYMENT DUE DATE</label>
+        <input id="dueDate" type="date" required>
+      </div>
+
+      <div class="field">
+        <label for="originalAmount">ORIGINAL AMOUNT (€)</label>
+        <input id="originalAmount" type="number" min="0" step="0.01" required placeholder="0.00">
+      </div>
+
+      <div class="field">
+        <label for="remainingAmount">AMOUNT STILL OWED (€)</label>
+        <input id="remainingAmount" type="number" min="0" step="0.01" required placeholder="0.00">
+      </div>
+
+      <div class="field full">
+        <label for="notes">NOTES (OPTIONAL)</label>
+        <textarea id="notes" maxlength="500" placeholder="Payment plan, order details, reminders…"></textarea>
+      </div>
+
+    </div>
+
+    <p class="hint">
+      Update the amount still owed whenever you make a payment.
+      Set it to €0.00 when fully paid.
+    </p>
+
+    <div class="modal-actions">
+      <button type="button" class="secondary" id="cancelBtn">Cancel</button>
+      <button type="submit" class="primary">Save purchase</button>
+    </div>
+
+  </form>
+</div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
